@@ -183,6 +183,12 @@ build_variant() {
     amp)
       mkdir -p "$base_dir/.agents/commands"
       generate_commands amp md "\$ARGUMENTS" "$base_dir/.agents/commands" "$script" ;;
+    warp)
+      # Warp uses WARP.md for project rules, not custom slash commands
+      if [[ -f agent_templates/warp/WARP.md ]]; then
+        cat agent_templates/warp/WARP.md | rewrite_paths > "$base_dir/WARP.md"
+      fi
+      ;;
     q)
       mkdir -p "$base_dir/.amazonq/prompts"
       generate_commands q md "\$ARGUMENTS" "$base_dir/.amazonq/prompts" "$script" ;;
@@ -192,7 +198,7 @@ build_variant() {
 }
 
 # Determine agent list
-ALL_AGENTS=(claude gemini copilot cursor-agent qwen opencode windsurf codex kilocode auggie roo codebuddy amp q)
+ALL_AGENTS=(claude gemini copilot cursor-agent qwen opencode windsurf codex kilocode auggie roo codebuddy amp warp q)
 ALL_SCRIPTS=(sh ps)
 
 norm_list() {

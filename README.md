@@ -247,6 +247,15 @@ Additional commands for enhanced quality and validation:
 | `/speckit.analyze`   | Cross-artifact consistency & coverage analysis (run after `/speckit.tasks`, before `/speckit.implement`) |
 | `/speckit.checklist` | Generate custom quality checklists that validate requirements completeness, clarity, and consistency (like "unit tests for English") |
 
+#### Kent Beck TDD Integration Commands
+
+Commands for implementing [Kent Beck's Test-Driven Development](https://tidyfirst.substack.com/p/augmented-coding-beyond-the-vibes) methodology within spec-kit:
+
+| Command                     | Description                                                           |
+|-----------------------------|-----------------------------------------------------------------------|
+| `/speckit.init-tdd`         | Initialize Kent Beck TDD workflow by creating CLAUDE.md from template with project-specific configuration |
+| `/speckit.go`               | Execute Kent Beck TDD cycle (Red → Green → Refactor) for next unmarked task from tasks.md |
+
 ### Environment Variables
 
 | Variable         | Description                                                                                    |
